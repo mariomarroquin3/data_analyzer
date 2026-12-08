@@ -1,0 +1,80 @@
+{
+  "years": [
+    1980,
+    2024
+  ],
+  "n_country_years": 9755,
+  "n_economies": 217,
+  "variables": {
+    "gdp_growth": {
+      "n_obs": 8773,
+      "first_year": 1980,
+      "n_economies": 214
+    },
+    "gdp_per_capita": {
+      "n_obs": 8897,
+      "first_year": 1980,
+      "n_economies": 214
+    },
+    "population": {
+      "n_obs": 9755,
+      "first_year": 1980,
+      "n_economies": 217
+    },
+    "fdi_percent_gdp": {
+      "n_obs": 8047,
+      "first_year": 1980,
+      "n_economies": 203
+    },
+    "unemployment": {
+      "n_obs": 6349,
+      "first_year": 1991,
+      "n_economies": 187
+    },
+    "inflation": {
+      "n_obs": 7224,
+      "first_year": 1980,
+      "n_economies": 193
+    },
+    "exports_percent_gdp": {
+      "n_obs": 7210,
+      "first_year": 1980,
+      "n_economies": 193
+    },
+    "homicide_rate": {
+      "n_obs": 4065,
+      "first_year": 1990,
+      "n_economies": 196
+    },
+    "tourist_arrivals": {
+      "n_obs": 4683,
+      "first_year": 1995,
+      "n_economies": 203
+    },
+    "remittances_percent_gdp": {
+      "n_obs": 6590,
+      "first_year": 1980,
+      "n_economies": 198
+    },
+    "gov_consumption_percent_gdp": {
+      "n_obs": 6927,
+      "first_year": 1980,
+      "n_economies": 188
+    },
+    "investment_percent_gdp": {
+      "n_obs": 6936,
+      "first_year": 1980,
+      "n_economies": 186
+    },
+    "life_expectancy": {
+      "n_obs": 9755,
+      "first_year": 1980,
+      "n_economies": 217
+    },
+    "inst_avg": {
+      "n_obs": 5151,
+      "first_year": 1996,
+      "n_economies": 205
+    }
+  }
+}

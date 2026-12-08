@@ -1,5 +1,7 @@
 # Violencia, Instituciones y Crecimiento en América Latina y el Caribe
 
+**Artículo:** Marroquín Meléndez, M. A. (2026). *Violence, Institutions, and Growth in Latin America and the Caribbean: A Fragile Transmission Chain, and What El Salvador's Security Transformation Reveals* (en inglés). SSRN: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7762480>
+
 Este repositorio implementa un flujo de trabajo empírico para estudiar cómo el crimen violento afecta la calidad institucional y, a través de ese canal, el crecimiento económico. El proyecto combina un panel de datos econométrico estructurado con técnicas de aprendizaje automático para examinarse si la relación entre la exposición a homicidios y el crecimiento es directa o está mediada por la calidad institucional y la inversión extranjera directa (IED). El análisis se centra en un panel de 18 países de América Latina y el Caribe —los 11 originales (Centroamérica, Colombia, República Dominicana, México, Ecuador y Perú) más Bahamas, Belice, Brasil, Chile, Haití, Paraguay y Uruguay (agregados en octubre de 2026 bajo una regla de cobertura fijada de antemano; ver Segunda Extensión del Panel más abajo)— durante el período 2000-2024 (447 observaciones país-año).
 
 ## Pregunta de Investigación
@@ -422,6 +424,17 @@ Motivada por cuatro artículos sobre redes neuronales de grafos en economía y f
 - **El caso más cercano (cola superior).** Muestra primaria: gat trade obtiene 1.065 frente a 1.069 del mejor modelo sin grafo (diferencia -0.004, intervalo al 90% [-0.126, +0.128]); sus grafos placebo obtienen 1.062 y conservan 102% de su ganancia sobre el MLP gemelo (el criterio permite como máximo 25%). Muestra de sensibilidad: gcn trade obtiene 1.144 frente a 1.168 del mejor modelo sin grafo (diferencia -0.029, intervalo al 90% [-0.103, +0.049]); sus grafos placebo obtienen 1.174 y conservan 49% de su ganancia sobre el MLP gemelo (el criterio permite como máximo 25%). Ninguna muestra cumple el criterio: los intervalos incluyen el cero y los grafos placebo recuperan una parte grande de la ganancia, así que la información que los socios comerciales aporten sobre la cola superior es, a lo sumo, un indicio débil.
 
 Son resultados predictivos sobre un panel pequeño con puntajes de gobernanza ruidosos (Módulo 14); dicen que los grafos entre países no agregan información fuera de muestra detectable sobre el crecimiento del año siguiente ni sobre su cola superior más allá de las variables propias de cada país, no que los contagios no existan. El diseño, su registro de desviaciones y los límites están en [`gdl_extension/README.md`](gdl_extension/README.md).
+
+## Barrido Global de Eslabones (Noviembre 2026)
+
+Con 18 países, los barridos de los Módulos 13 y 16 tienen poco poder estadístico. [`global_link_scan/`](global_link_scan/) repite el barrido con todas las economías de al menos un millón de habitantes que tienen datos en la API del Banco Mundial (154 economías, 1980-2024): 12 variables, 396 pruebas (cada par ordenado, con la causa rezagada 1, 2 o 3 años) bajo un único control de Benjamini-Hochberg y con calibración por placebos. El diseño y dos hipótesis confirmatorias quedaron escritos en [su README](global_link_scan/README.md) antes de ajustar ningún modelo.
+
+- **44 de las 396 pruebas sobreviven al control de descubrimientos falsos (7 con Holm)**; los placebos no producen ninguna. Muchas son regularidades clásicas (el crecimiento reduce el desempleo y aumenta la inversión), lo que sirve de control positivo.
+- **Exportaciones -> desempleo se confirma** en las economías fuera de los 18 del estudio principal; **violencia -> IED no.**
+- **Violencia -> instituciones es significativa en los tres rezagos** en el panel global; con los 18 países solos el signo es el mismo pero la estimación no se distingue de cero: la fragilidad del primer eslabón con 18 países refleja su tamaño.
+- Salvedades: la serie de desempleo es en su mayoría modelada por la OIT; parte de la asociación violencia-instituciones puede ser definicional (las fuentes de gobernanza incluyen indicadores de crimen); todo es asociación rezagada, no efecto causal. Las comprobaciones posteriores están marcadas como tales en el README de la carpeta.
+
+Código: `01_fetch_long_panel.py` (descarga y cobertura), `02_scan.py` (barrido, placebo, cadenas), `03_posthoc_checks.py`, `04_write_results.py`; prueba: `tests/test_global_scan.py`.
 
 ## Notas para el Usuario
 

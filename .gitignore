@@ -23,3 +23,5 @@ gdl_extension/data_raw/
 .venv-gdl/
 gdl_extension/outputs/*_cache_*.pkl
 gdl_extension/__pycache__/
+global_link_scan/outputs/cache_*.pkl
+global_link_scan/__pycache__/

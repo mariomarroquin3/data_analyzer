@@ -1,5 +1,7 @@
 # Violence, Institutions, and Growth in Latin America and the Caribbean
 
+**Paper:** Marroquín Meléndez, M. A. (2026). *Violence, Institutions, and Growth in Latin America and the Caribbean: A Fragile Transmission Chain, and What El Salvador's Security Transformation Reveals.* SSRN: <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7762480>
+
 ## Abstract
 
 This repository implements an empirical research workflow for studying how violent crime affects institutional quality and, through that channel, economic growth. The project combines a structured panel-data econometric pipeline with machine-learning triangulation to examine whether the relationship between homicide exposure and growth is direct or mediated by institutional quality and foreign direct investment. The core analysis focuses on a panel of 18 Latin American and Caribbean countries — the original 11 (Central America, Colombia, the Dominican Republic, Mexico, Ecuador and Peru) plus the Bahamas, Belize, Brazil, Chile, Haiti, Paraguay and Uruguay (added October 2026 under an ex-ante coverage rule; see Second Panel Extension below) — over the period 2000–2024 (447 country-year observations). The empirical strategy is designed to be transparent, reproducible, and suitable for academic review. The repository therefore emphasizes clear data preparation, robust inference, and documented estimation steps rather than ad hoc exploratory analysis.
@@ -446,6 +448,17 @@ Motivated by four papers on graph neural networks in economics and finance, [`gd
 - **Closest call (upper tail).** Primary sample: gat trade scores 1.065 against 1.069 for the best non-graph model (difference -0.004, 90% interval [-0.126, +0.128]); its placebo graphs score 1.062 and keep 102% of its gain over the MLP twin (the criterion allows at most 25%). Sensitivity sample: gcn trade scores 1.144 against 1.168 for the best non-graph model (difference -0.029, 90% interval [-0.103, +0.049]); its placebo graphs score 1.174 and keep 49% of its gain over the MLP twin (the criterion allows at most 25%). Neither sample meets the criterion: the intervals include zero and the placebo graphs recover a large share of the gain, so any information that trade partners carry about the upper tail is at most a weak hint.
 
 These are predictive results on a small panel with noisy governance scores (Module 14); they say that country graphs add no detectable out-of-sample information about next-year growth or its upper tail beyond the countries' own features, not that spillovers do not exist. The design, its deviations log and the limits are in [`gdl_extension/README.md`](gdl_extension/README.md).
+
+## Global Link Scan (November 2026)
+
+With 18 countries the link scans of Modules 13 and 16 have little power. [`global_link_scan/`](global_link_scan/) repeats the scan on every economy with at least one million inhabitants for which the World Bank API has data (154 economies, 1980-2024): 12 variables, 396 tests (every ordered pair, cause lagged 1, 2 or 3 years) under one Benjamini-Hochberg control, with placebo calibration. The design and two confirmatory hypotheses were written in [its README](global_link_scan/README.md) before any model was fitted.
+
+- **44 of the 396 tests survive false-discovery control (7 survive Holm)**; the placebo scans produce none. Many are textbook regularities (growth lowers unemployment, raises investment), which works as a positive control.
+- **Exports -> unemployment is confirmed** on the economies outside the 18 of the main study; **violence -> FDI is not.**
+- **Violence -> institutions is significant at all three lags** on the global panel, while on the 18 countries alone the sign is the same but the estimate is not distinguishable from zero: the fragility of the first link of the chain on 18 countries reflects its size.
+- Caveats: the unemployment series is mostly modelled by the ILO; part of the violence-institutions association may be definitional (the governance sources include crime items); everything is a lagged association, not a causal effect. Post hoc checks are labelled as such in the folder's README.
+
+Code: `01_fetch_long_panel.py` (download and coverage), `02_scan.py` (scan, placebo, chains), `03_posthoc_checks.py`, `04_write_results.py`; test: `tests/test_global_scan.py`.
 
 ## Repository Cleanup Notes
 
